@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sociedade dos Cabeludos | Apoie esta Comunidade</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #000;
+            --card: #121212;
+            --accent: #d4a373; /* Tom bronze capilar */
+            --text: #fff;
+            --text-dim: #a8a8a8;
+            --insta-grad: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            --infinite-blue: #00d1ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Roboto, sans-serif; overflow-x: hidden; }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: 60px;
+            background: var(--bg); border-bottom: 1px solid #262626;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 15px; z-index: 1000;
+        }
+        .logo { font-size: 1.4rem; font-weight: 800; background: var(--insta-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .header-actions i { font-size: 1.3rem; margin-left: 18px; cursor: pointer; }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .app-container { margin: 60px auto; max-width: 500px; min-height: 100vh; padding-bottom: 60px; }
+        .view { display: none; animation: fadeIn 0.3s ease-in; }
+        .view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- STORIES --- */
+        .stories { display: flex; overflow-x: auto; padding: 15px 5px; gap: 12px; scrollbar-width: none; border-bottom: 1px solid #262626; }
+        .story { text-align: center; min-width: 80px; cursor: pointer; }
+        .ring { width: 66px; height: 66px; border-radius: 50%; background: var(--insta-grad); padding: 3px; margin: 0 auto 5px; }
+        .ring img { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #000; object-fit: cover; }
+        .story span { font-size: 0.7rem; color: var(--text-dim); }
+
+        /* --- CARD DE APOIO (INFINITEPAY) --- */
+        .support-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            border: 1px solid var(--accent);
+            margin: 15px; border-radius: 15px; padding: 20px;
+            text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .support-card h3 { color: var(--accent); font-size: 1.1rem; margin-bottom: 8px; }
+        .support-card p { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 15px; }
+        
+        .btn-infinite {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--accent); color: #000; font-weight: bold;
+            text-decoration: none; padding: 12px 25px; border-radius: 30px;
+            transition: 0.3s; width: 100%; font-size: 1rem;
+        }
+        .btn-infinite:hover { transform: scale(1.02); background: #fff; }
+        .btn-infinite i { margin-right: 10px; }
+
+        /* --- POSTS DO FEED --- */
+        .post { margin-bottom: 15px; border-bottom: 1px solid #1a1a1a; }
+        .post-header { padding: 10px; display: flex; align-items: center; justify-content: space-between; }
+        .user-meta { display: flex; align-items: center; gap: 10px; }
+        .user-meta img { width: 32px; height: 32px; border-radius: 50%; }
+        .post-img { width: 100%; display: block; background: #1a1a1a; }
+        .post-actions { padding: 12px; display: flex; gap: 18px; font-size: 1.4rem; }
+        .post-info { padding: 0 12px 15px; font-size: 0.9rem; }
+        .post-info strong { display: block; margin-bottom: 5px; }
+
+        /* --- REELS --- */
+        .reels-mode { height: 80vh; background: #111; position: relative; border-radius: 20px; margin: 10px; overflow: hidden; }
+        .reels-data { position: absolute; bottom: 20px; left: 15px; right: 60px; }
+        .reels-side { position: absolute; bottom: 40px; right: 10px; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+
+        /* --- SHOPPING --- */
+        .shop-header { padding: 20px; text-align: center; border-bottom: 1px solid #262626; }
+        .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; }
+        .shop-item { aspect-ratio: 1; position: relative; }
+        .shop-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed; bottom: 0; width: 100%; height: 50px;
+            background: var(--bg); border-top: 1px solid #262626;
+            display: flex; justify-content: space-around; align-items: center; z-index: 1000;
+        }
+        nav i { font-size: 1.3rem; color: var(--text-dim); cursor: pointer; }
+        nav i.active { color: var(--text); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Sociedade dos Cabeludos</div>
+        <div class="header-actions">
+            <i class="far fa-plus-square"></i>
+            <i class="fab fa-facebook-messenger" onclick="showView('dms')"></i>
+        </div>
+    </header>
+
+    <div class="app-container">
+        
+        <section id="feed" class="view active">
+            <div class="stories">
+                <div class="story"><div class="ring"><img src="https://i.pravatar.cc/150?img=1"></div><span>Seu Story</span></div>
+                <div class="story"><div class="ring"><img src="https://i.pravatar.cc/150?img=5"></div><span>Cachos4C</span></div>
+                <div class="story"><div class="ring"><img src="https://i.pravatar.cc/150?img=12"></div><span>LisoPerfeito</span></div>
+                <div class="story"><div class="ring"><img src="https://i.pravatar.cc/150?img=25"></div><span>Cronograma</span></div>
+            </div>
+
+            <div class="support-card">
+                <h3>Apoie a Nossa Nação! 👑</h3>
+                <p>Contribua com R$ 2,50 para manter a Sociedade dos Cabeludos ativa e cheia de novidades.</p>
+                <a href="https://link.infinitepay.io/joo_antnio_gonal/VC0yLTAtUg-7ftLZDnjk7-2,50" 
+                   target="_blank" 
+                   class="btn-infinite">
+                    <i class="fas fa-crown"></i> APOIAR VIA INFINITEPAY
+                </a>
+            </div>
+
+            <div class="post">
+                <div class="post-header">
+                    <div class="user-meta"><img src="https://i.pravatar.cc/150?img=5"><strong>Cachos4C</strong></div>
+                    <i class="fas fa-ellipsis-v"></i>
+                </div>
+                <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600" class="post-img">
+                <div class="post-actions">
+                    <i class="far fa-heart" onclick="like(this)"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+                <div class="post-info">
+                    <strong>1.452 curtidas</strong>
+                    <p><strong>Cachos4C</strong> Dia de nutrição profunda! O brilho vem de dentro. ✨ #CabelosCrespos #SaudeCapilar</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="reels" class="view">
+            <div class="reels-mode" style="background: url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600') center/cover;">
+                <div class="reels-data">
+                    <strong>@DicasDaRapunzel</strong>
+                    <p>Como aplicar tônico capilar do jeito certo! 🧴</p>
+                </div>
+                <div class="reels-side">
+                    <i class="fas fa-heart"></i><span>12k</span>
+                    <i class="fas fa-comment"></i><span>200</span>
+                    <i class="fas fa-share"></i>
+                </div>
+            </div>
+        </section>
+
+        <section id="shop" class="view">
+            <div class="shop-header">
+                <h2>SDCShopping</h2>
+                <p>Produtos recomendados pela comunidade</p>
+            </div>
+            <div class="shop-grid">
+                <div class="shop-item"><img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=300"></div>
+                <div class="shop-item"><img src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=300"></div>
+            </div>
+        </section>
+
+        <section id="dms" class="view">
+            <div style="padding: 20px;">
+                <h3>Mensagens Diretas</h3>
+                <div style="margin-top:20px; display: flex; align-items: center; gap: 15px;">
+                    <img src="https://i.pravatar.cc/150?img=12" style="width: 45px; border-radius: 50%;">
+                    <div><strong>LisoPerfeito</strong><p style="color: var(--text-dim); font-size: 0.8rem;">Viu o novo post sobre óleos?</p></div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <nav>
+        <i class="fas fa-home active" onclick="showView('feed', this)"></i>
+        <i class="fas fa-search" onclick="showView('feed', this)"></i>
+        <i class="fas fa-play-circle" onclick="showView('reels', this)"></i>
+        <i class="fas fa-shopping-bag" onclick="showView('shop', this)"></i>
+        <i class="far fa-user-circle" onclick="alert('Perfil: Acesse para editar seus dados de Cabeludo!')"></i>
+    </nav>
+
+    <script>
+        // Sistema de navegação entre abas
+        function showView(viewId, el) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            
+            if(el) {
+                document.querySelectorAll('nav i').forEach(i => i.classList.remove('active'));
+                el.classList.add('active');
+            }
+            window.scrollTo(0,0);
+        }
+
+        // Função de Curtir (Interação visual)
+        function like(btn) {
+            btn.classList.toggle('fas');
+            btn.classList.toggle('far');
+            btn.style.color = btn.classList.contains('fas') ? '#ff3040' : 'white';
+        }
+
+        // Simulação de visualização de Stories
+        document.querySelectorAll('.story').forEach(s => {
+            s.onclick = () => alert("Abrindo Story... Conteúdo efêmero de 24h.");
+        });
+    </script>
+</body>
+</html>
